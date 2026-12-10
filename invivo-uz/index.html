@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Invivo: многопрофильная клиника в Ташкенте</title>
-<meta name="description" content="Клиника Invivo в Ташкенте: ЛОР, стоматология, хирургия, проктология, кардиология, лабораторные анализы, УЗИ и 3D рентген. Тел.: +(998) 71 230 2212.">
+<meta name="description" content="Клиника Invivo в Ташкенте: ЛОР, стоматология, хирургия, проктология, кардиология, УЗД, 3D рентген и лабораторные анализы. Фаробий, 448 Д.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 /* Hallmark · shape: Letter · genre: modern-minimal · theme: custom (by request: unslop + taste pass over the dealt Solstice) · job: book · draw: 3c82d5
- * hero: split, the company's own photograph beside the headline; without a photograph, the counter card · nav: edge bar, the name and the phone · footer: index columns · imagery: the company's own photographs, untinted · signature: the company's phone in large tabular figures · the company's brand colour is the only accent
+ * hero: the company's own photograph full width when it is 1400px or wider, beside the headline when smaller, the counter card without one; under a photograph, the contact strip · theme: light, dark for workshops · nav: edge bar, the name and the phone · footer: index columns · imagery: the company's own photographs, untinted · signature: the company's phone in large tabular figures · the company's brand colour is the only accent
  * axes: light/grotesk/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, a template serves many companies; specificity comes from each company's own photographs, services, rating, phone and colour, never from stock */
 :root {
@@ -36,6 +36,10 @@
   --radius-control: 10px; --radius-card: 16px; --rule-hair: 1px; --rule-bar: 2px;
   --shadow-card: 0 1px 2px rgb(28 27 25 / 0.05), 0 8px 24px rgb(28 27 25 / 0.06);
   --tracking-display: -0.025em; --display-weight: 500;
+  /* the closing band and the preview note: ink on the light page */
+  --color-band: var(--color-ink); --color-band-ink: var(--color-paper);
+  /* text over a full-width photograph: a neutral scrim, the same in both themes */
+  --color-scrim: rgb(20 19 18 / 0.78); --color-scrim-soft: rgb(20 19 18 / 0.32); --color-on-photo: #fefefd; --color-on-photo-ink: #1c1b19;
 }
 
 :root { --color-accent: #2c76ad; --color-accent-ink: var(--color-paper-2); --color-focus: #2c76ad; }
@@ -79,9 +83,9 @@ button, input, select, textarea { font: inherit; }
 .btn:disabled, .tab:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
 
 /* the preview note: our words, set apart from the company's page, scrolls away with it */
-.preview-note { margin: 0; padding: var(--space-xs) var(--gutter); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); line-height: 1.45; text-align: center; }
+.preview-note { margin: 0; padding: var(--space-xs) var(--gutter); background: var(--color-band); color: var(--color-band-ink); font-size: var(--text-sm); line-height: 1.45; text-align: center; }
 .preview-note a { color: inherit; text-underline-offset: 0.2em; }
-.preview-note a:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+.preview-note a:focus-visible { outline: 2px solid var(--color-band-ink); outline-offset: 2px; }
 
 /* nav */
 .nav { border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
@@ -103,7 +107,32 @@ h1, h2, h3 { hyphens: auto; }
 .hero .lead { color: var(--color-ink-2); margin-bottom: var(--space-xl); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
 .hero__photo { margin: 0; }
-.hero__photo [data-slot] { height: clamp(320px, 100dvh - 280px, 600px); border-radius: var(--radius-card); }
+.hero__photo [data-slot] { height: clamp(300px, 100dvh - 400px, 560px); border-radius: var(--radius-card); }
+.hero--split { padding-bottom: var(--space-xl); }
+
+/* cover hero: a photograph 1400px or wider fills the first screen, the headline on a neutral scrim at the left */
+.hero--cover { padding-block: 0 var(--space-xl); }
+.hero--cover .hero__stage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(480px, 100dvh - 260px, 720px); padding-block: var(--space-3xl) var(--space-2xl); }
+.hero--cover .hero__grid { grid-template-columns: minmax(0, 1fr); }
+.hero--cover .hero__text { max-width: 38rem; }
+.hero__bg { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.hero__bg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim) 38%, var(--color-scrim-soft) 72%, transparent 100%); }
+.hero--cover h1, .hero--cover .lead { color: var(--color-on-photo); }
+.hero--cover .btn--secondary { color: var(--color-on-photo); text-decoration-color: color-mix(in oklab, var(--color-on-photo) 50%, transparent); }
+.hero--cover .btn--secondary:hover { text-decoration-color: currentColor; }
+.hero--cover .btn:focus-visible, .hero--cover .btn--secondary:focus-visible { outline-color: var(--color-on-photo); }
+.hero--plain { --color-accent: var(--color-on-photo); --color-accent-ink: var(--color-on-photo-ink); }
+
+/* the contact strip: phone, hours and address stay on the first screen when a photograph takes the hero */
+.strip { margin-top: var(--space-xl); }
+.strip__in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-md) var(--gap-columns); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.hero--cover .strip { margin-top: 0; }
+.hero--cover .strip__in { border-top: 0; }
+.strip p.small { margin-bottom: var(--space-2xs); }
+.strip__val { color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.strip__phone { font: 500 var(--text-title)/1.2 var(--font-body); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
+.strip__phone:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.strip__phone:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* the counter card: phone, hours and address when there is no photograph */
 .well { padding: var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
@@ -117,7 +146,7 @@ h1, h2, h3 { hyphens: auto; }
 
 /* sections: white bands alternate with the stone page, no rules between them */
 .section { padding-block: var(--section-gap-s); }
-.section--raised { background: var(--color-paper-2); }
+.section--raised { background: var(--color-paper-2); color: var(--color-ink); }
 .section__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
 .section__head .lead { color: var(--color-ink-2); }
 
@@ -134,6 +163,8 @@ h1, h2, h3 { hyphens: auto; }
 .svc li + li { border-top: var(--rule-hair) solid var(--color-rule); }
 .svc h3 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.01em; }
 .svc p { color: var(--color-ink-2); }
+.svc--priced li { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(9rem, 2fr); }
+.svc .svc__price { font: 500 var(--text-lg)/1.3 var(--font-body); font-variant-numeric: tabular-nums; text-align: right; color: var(--color-ink); }
 
 /* about */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
@@ -152,19 +183,18 @@ h1, h2, h3 { hyphens: auto; }
 .quotes blockquote p { margin-bottom: var(--space-sm); color: var(--color-ink-2); }
 
 /* visit: the close, on the one ink band */
-.band--ink { background: var(--color-ink); color: var(--color-paper); }
-.band--ink h2 { color: var(--color-paper); }
-.band--ink .rows li { border-top-color: color-mix(in oklab, var(--color-paper) 16%, transparent); }
-.band--ink .rows li span:first-child, .band--ink .small { color: color-mix(in oklab, var(--color-paper) 66%, var(--color-ink)); }
-.band--ink a { color: var(--color-paper); }
-.band--ink .btn { background: var(--color-paper-2); color: var(--color-ink); }
-.band--ink .btn--secondary { color: var(--color-paper); text-decoration-color: color-mix(in oklab, var(--color-paper) 45%, transparent); }
+.band--ink { --color-accent: var(--color-band-ink); --color-accent-ink: var(--color-band); background: var(--color-band); color: var(--color-band-ink); }
+.band--ink h2 { color: var(--color-band-ink); }
+.band--ink .rows li { border-top-color: color-mix(in oklab, var(--color-band-ink) 16%, transparent); }
+.band--ink .rows li span:first-child, .band--ink .small { color: color-mix(in oklab, var(--color-band-ink) 66%, var(--color-band)); }
+.band--ink a:not(.btn) { color: var(--color-band-ink); }
+.band--ink .btn--secondary { color: var(--color-band-ink); text-decoration-color: color-mix(in oklab, var(--color-band-ink) 45%, transparent); }
 .band--ink .btn--secondary:hover { text-decoration-color: currentColor; }
-.band--ink .counter__phone { color: var(--color-paper); margin-block: var(--space-lg) 0; }
-.band--ink .btn:focus-visible, .band--ink a:focus-visible { outline-color: var(--color-paper); }
+.band--ink .counter__phone { color: var(--color-band-ink); margin-block: var(--space-lg) 0; }
+.band--ink .btn:focus-visible, .band--ink a:focus-visible { outline-color: var(--color-band-ink); }
 .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
 .visit .actions { margin-top: var(--space-xl); }
-.visit address { margin-top: var(--space-lg); font-style: normal; font-size: var(--text-lead); max-width: 36ch; color: color-mix(in oklab, var(--color-paper) 86%, var(--color-ink)); }
+.visit address { margin-top: var(--space-lg); font-style: normal; font-size: var(--text-lead); max-width: 36ch; color: color-mix(in oklab, var(--color-band-ink) 86%, var(--color-band)); }
 
 /* footer: index columns */
 .footer { padding-block: var(--space-2xl); }
@@ -176,6 +206,11 @@ h1, h2, h3 { hyphens: auto; }
 
 @media (max-width: 60rem) {
   .hero { padding-block: var(--space-xl) var(--space-2xl); }
+  .hero--split { padding-bottom: var(--space-lg); }
+  .hero--cover { padding-block: 0 var(--space-lg); }
+  .hero--cover .hero__stage { min-height: clamp(440px, 100dvh - 200px, 640px); padding-block: var(--space-3xl) var(--space-xl); }
+  .hero__bg::after { background: linear-gradient(0deg, var(--color-scrim) 0%, var(--color-scrim) 55%, var(--color-scrim-soft) 85%, transparent 100%); }
+  .svc .svc__price { text-align: left; }
   .hero__grid, .svc li, .about, .visit { grid-template-columns: minmax(0, 1fr); }
   .hero__photo [data-slot] { height: auto; aspect-ratio: 4 / 3; }
   .svc li { gap: var(--space-xs); }
@@ -205,26 +240,29 @@ h1, h2, h3 { hyphens: auto; }
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero hero--split">
+    <div class="hero__stage">
     <div class="container hero__grid">
-      <div>
+      <div class="hero__text">
         <h1>Многопрофильная клиника в Ташкенте</h1>
-        <p class="lead">Диагностика и лечение по многим направлениям в одном месте</p>
+        <p class="lead">Принимаем по направлениям от ЛОР и стоматологии до лабораторных анализов</p>
         <div class="actions"><a class="btn" href="tel:+998712302212">Позвонить</a><a class="btn--secondary" href="#visit">Адрес и часы</a></div>
       </div>
       <figure class="hero__photo"><div data-slot="hero" data-alt="Invivo"><img src="img/photo0.jpg" alt="Invivo" fetchpriority="high"></div></figure>
     </div>
+    </div>
+    <div class="strip" role="group" aria-label="Телефон, часы и адрес"><div class="container strip__in"><div><p class="small">Телефон</p><a class="strip__phone" href="tel:+998712302212">+(998) 71 230 2212</a></div><div><p class="small">Адрес</p><p class="strip__val">г.Ташкент Алмазарский район, ул.Фаробий, 448 «Д»</p></div></div></div>
   </section>
 
-  <section class="section section--raised" id="services"><div class="container"><div class="section__head"><h2>Услуги</h2><p class="lead">Принимаем по направлениям: от ЛОР и стоматологии до анализов и рентгена</p></div><div data-switcher><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" aria-controls="svc-0" aria-selected="true">Лечение и операции</button><button class="tab" type="button" role="tab" aria-controls="svc-1" aria-selected="false">Диагностика</button><button class="tab" type="button" role="tab" aria-controls="svc-2" aria-selected="false">Другие направления</button></div><div class="panel" role="tabpanel" id="svc-0" aria-label="Лечение и операции"><h3 class="panel__title">Лечение и операции</h3><ul class="svc"><li><h3>Оториноларингология (ЛОР)</h3><p>Диагностика и лечение всех ЛОР заболеваний, амбулаторно и оперативно</p></li><li><h3>Хирургия</h3><p>Операционные отвечают строгим требованиям по стерильности</p></li><li><h3>Проктология</h3><p>Амбулаторное и оперативное лечение заболеваний прямой кишки</p></li><li><h3>Стоматология</h3><p>Услуги этой области с использованием современных технологий</p></li><li><h3>Кардиология</h3><p>Консультация, диагностика и лечение у специалиста</p></li><li><h3>Терапия</h3><p>Есть условия для амбулаторного и стационарного лечения</p></li></ul></div><div class="panel" role="tabpanel" id="svc-1" aria-label="Диагностика"><h3 class="panel__title">Диагностика</h3><ul class="svc"><li><h3>Лабораторные исследования</h3><p>Клинико-биохимические и ИФА исследования крови, TORCH инфекции, онкомаркёры, аллергический профиль, бактериологические и ПЦР исследования</p></li><li><h3>Аудиология</h3><p>Все виды исследования слуха с рождения</p></li><li><h3>УЗД и доплерография сосудов</h3><p></p></li><li><h3>3D рентген</h3><p>Обследование зубо-челюстной системы и ЛОР органов</p></li></ul></div><div class="panel" role="tabpanel" id="svc-2" aria-label="Другие направления"><h3 class="panel__title">Другие направления</h3><ul class="svc"><li><h3>Физиотерапия</h3><p>Одно из старейших лечебных и профилактических направлений медицины</p></li><li><h3>Косметология</h3><p>Косметологические процедуры в стерильных условиях</p></li><li><h3>Травматология</h3><p></p></li><li><h3>Офтальмология</h3><p></p></li><li><h3>Пластическая хирургия</h3><p></p></li><li><h3>Слуховые аппараты</h3><p></p></li></ul></div></div></div></section>
+  <section class="section section--raised" id="services"><div class="container"><div class="section__head"><h2>Услуги</h2><p class="lead">Лечим и обследуем от ЛОР и стоматологии до лабораторной диагностики</p></div><div data-switcher><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" aria-controls="svc-0" aria-selected="true">ЛОР, слух и стоматология</button><button class="tab" type="button" role="tab" aria-controls="svc-1" aria-selected="false">Хирургия и лечение</button><button class="tab" type="button" role="tab" aria-controls="svc-2" aria-selected="false">Диагностика и процедуры</button></div><div class="panel" role="tabpanel" id="svc-0" aria-label="ЛОР, слух и стоматология"><h3 class="panel__title">ЛОР, слух и стоматология</h3><ul class="svc"><li><h3>Оториноларингология (ЛОР)</h3><p>Диагностика и лечение ЛОР заболеваний, амбулаторно и оперативно</p></li><li><h3>Аудиология</h3><p>Все виды исследования слуха с рождения</p></li><li><h3>Слуховые аппараты</h3><p></p></li><li><h3>Стоматология</h3><p>Все виды услуг с использованием современных технологий</p></li><li><h3>3D рентген</h3><p>Обследование зубо-челюстной системы и ЛОР органов</p></li></ul></div><div class="panel" role="tabpanel" id="svc-1" aria-label="Хирургия и лечение"><h3 class="panel__title">Хирургия и лечение</h3><ul class="svc"><li><h3>Хирургия</h3><p>Операционные отвечают строгим требованиям по стерильности</p></li><li><h3>Пластическая хирургия</h3><p></p></li><li><h3>Проктология</h3><p>Амбулаторное и оперативное лечение заболеваний прямой кишки</p></li><li><h3>Травматология</h3><p></p></li><li><h3>Кардиология</h3><p>Консультация, диагностика и лечение у специалиста</p></li><li><h3>Терапия</h3><p>Есть условия для амбулаторного и стационарного лечения</p></li></ul></div><div class="panel" role="tabpanel" id="svc-2" aria-label="Диагностика и процедуры"><h3 class="panel__title">Диагностика и процедуры</h3><ul class="svc"><li><h3>Лабораторные исследования</h3><p>Исследования крови, TORCH инфекции, онкомаркёры, аллергический профиль, ПЦР и бактериологические исследования</p></li><li><h3>УЗД и доплерография сосудов</h3><p></p></li><li><h3>Физиотерапия</h3><p></p></li><li><h3>Косметология</h3><p>Все виды косметологических процедур в стерильных условиях</p></li><li><h3>Офтальмология</h3><p></p></li><li><h3>Хиджама</h3><p></p></li></ul></div></div></div></section>
 
   <section class="section" id="about">
     <div class="container about">
       <div>
         <h2>Коротко о клинике</h2>
-        <p class="lead">Invivo: клиника в Ташкенте, где принимают врачи разных направлений, от ЛОР и стоматологии до хирургии, проктологии и кардиологии. Анализы мы проводим по мировым стандартам, диагностику делаем на современном оборудовании. В клинике есть условия и для амбулаторного, и для стационарного лечения. Действует система скидок.</p>
+        <p class="lead">Invivo: новая многопрофильная клиника со штатом высококвалифицированных специалистов. Мы принимаем по многим направлениям: ЛОР, аудиология, стоматология, хирургия, проктология, кардиология, терапия, физиотерапия. Клиника оснащена современным оборудованием, а анализы мы проводим на основе мировых стандартов. В клинике есть условия как для амбулаторного, так и для стационарного лечения.</p>
       </div>
-      <figure class="about__photo"><div data-slot="about" data-alt="Invivo"><img src="img/photo1.png" alt="Invivo" loading="lazy"></div></figure>
+      <figure class="about__photo"><div data-slot="about" data-alt="Invivo"><img src="img/photo1.jpg" alt="Invivo" loading="lazy"></div></figure>
     </div>
   </section>
 
