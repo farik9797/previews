@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 /* Hallmark · shape: Letter · genre: modern-minimal · theme: custom (by request: unslop + taste pass over the dealt Solstice) · job: book · draw: 3c82d5
- * hero: the company's own photograph full width when it is 1400px or wider, beside the headline when smaller, the counter card without one; under a photograph, the contact strip · theme: light, dark for workshops · nav: edge bar, the name and the phone · footer: index columns · imagery: the company's own photographs, untinted · signature: the company's phone in large tabular figures · the company's brand colour is the only accent
+ * hero: the company's own photograph full width when it is 1400px or wider, beside the headline when smaller, the counter card without one; under a photograph, the contact strip with the Google rating · theme: light, dark for workshops · nav: edge bar, the name with its kind, the phone with its hours · services: rows with descriptions or prices, tiles without · close: the company's colour band with WhatsApp or Telegram and the map · footer: index columns · imagery: the company's own photographs, untinted · signature: the company's phone in large tabular figures · the company's brand colour is the only accent
  * axes: light/grotesk/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, a template serves many companies; specificity comes from each company's own photographs, services, rating, phone and colour, never from stock */
 :root {
@@ -38,6 +38,8 @@
   --tracking-display: -0.025em; --display-weight: 500;
   /* the closing band and the preview note: ink on the light page */
   --color-band: var(--color-ink); --color-band-ink: var(--color-paper);
+  /* the closing band in the company's colour; brand_css() sets the accent this resolves to */
+  --color-brand: var(--color-accent); --color-brand-ink: var(--color-accent-ink);
   /* text over a full-width photograph: a neutral scrim, the same in both themes */
   --color-scrim: rgb(20 19 18 / 0.78); --color-scrim-soft: rgb(20 19 18 / 0.32); --color-on-photo: #fefefd; --color-on-photo-ink: #1c1b19;
 }
@@ -91,11 +93,15 @@ button, input, select, textarea { font: inherit; }
 .nav { border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: var(--space-sm); min-width: 0; font: 600 var(--text-lg)/1.1 var(--font-body); letter-spacing: -0.01em; color: var(--color-ink); text-decoration: none; }
+.brand__name { display: grid; gap: var(--space-3xs); }
+.brand__kind { font: 400 var(--text-xs)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
 .brand img { width: auto; height: 40px; max-width: 160px; object-fit: contain; }
 .nav__links { display: flex; gap: var(--space-xl); }
 .nav__links a { font-size: var(--text-sm); text-decoration: none; color: var(--color-ink-2); transition: color var(--dur-micro) var(--ease-out); }
 .nav__links a:hover { color: var(--color-ink); }
-.nav__phone { padding-block: var(--space-sm); font: 500 var(--text-md)/1 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
+.nav__contact { display: grid; justify-items: end; gap: var(--space-3xs); }
+.nav__hours { font-size: var(--text-xs); line-height: 1.3; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.nav__phone { padding-block: var(--space-2xs); font: 500 var(--text-md)/1 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
 .nav__phone:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .brand:focus-visible, .nav__links a:focus-visible, .nav__phone:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
@@ -131,6 +137,7 @@ h1, h2, h3 { hyphens: auto; }
 .strip p.small { margin-bottom: var(--space-2xs); }
 .strip__val { color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
 .strip__phone { font: 500 var(--text-title)/1.2 var(--font-body); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
+.strip__num { font: 500 var(--text-title)/1.2 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-ink); }
 .strip__phone:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .strip__phone:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
@@ -163,6 +170,12 @@ h1, h2, h3 { hyphens: auto; }
 .svc li + li { border-top: var(--rule-hair) solid var(--color-rule); }
 .svc h3 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: -0.01em; }
 .svc p { color: var(--color-ink-2); }
+/* services without descriptions: tiles, a row with an empty right half reads as missing text */
+.svc--tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-sm); }
+.svc--four { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); } /* three across leaves 5 as 3 + 2; four alone gets four */
+.svc--tiles li, .svc--tiles li + li { display: block; padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.svc--tiles p { margin-top: var(--space-xs); }
+.svc--tiles h3 { hyphens: manual; } /* a short name wraps by word, «Консульта-ция» reads as broken */
 .svc--priced li { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(9rem, 2fr); }
 .svc .svc__price { font: 500 var(--text-lg)/1.3 var(--font-body); font-variant-numeric: tabular-nums; text-align: right; color: var(--color-ink); }
 
@@ -194,7 +207,13 @@ h1, h2, h3 { hyphens: auto; }
 .band--ink .btn:focus-visible, .band--ink a:focus-visible { outline-color: var(--color-band-ink); }
 .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
 .visit .actions { margin-top: var(--space-xl); }
+.map { grid-column: 1 / -1; }
+.map iframe { display: block; width: 100%; height: clamp(280px, 32vw, 420px); border: 0; border-radius: var(--radius-card); }
 .visit address { margin-top: var(--space-lg); font-style: normal; font-size: var(--text-lead); max-width: 36ch; color: color-mix(in oklab, var(--color-band-ink) 86%, var(--color-band)); }
+
+/* the close in the company's colour: it already meets 4.5:1 with its text, so nothing inside is dimmed */
+.band--brand { --color-band: var(--color-brand); --color-band-ink: var(--color-brand-ink); }
+.band--brand .rows li span:first-child, .band--brand .small, .band--brand address { color: var(--color-band-ink); }
 
 /* footer: index columns */
 .footer { padding-block: var(--space-2xl); }
@@ -218,7 +237,7 @@ h1, h2, h3 { hyphens: auto; }
   .nav__links { display: none; }
 }
 @media (max-width: 40rem) {
-  .nav__phone { display: none; }
+  .nav__contact { display: none; }
   .well { padding: var(--space-lg); }
 }
 
@@ -229,13 +248,13 @@ h1, h2, h3 { hyphens: auto; }
 
 <header class="nav">
   <div class="container nav__in">
-    <a class="brand" href="#top"><span>Invivo</span></a>
+    <a class="brand" href="#top"><span class="brand__name">Invivo<span class="brand__kind">Многопрофильная клиника</span></span></a>
     <nav class="nav__links" aria-label="Разделы">
       <a href="#services">Услуги</a>
       <a href="#about">О нас</a>
       <a href="#visit">Адрес и часы</a>
     </nav>
-    <a class="nav__phone" href="tel:+998712302212">+(998) 71 230 2212</a>
+    <div class="nav__contact"><a class="nav__phone" href="tel:+998712302212">+(998) 71 230 2212</a></div>
   </div>
 </header>
 
@@ -251,10 +270,10 @@ h1, h2, h3 { hyphens: auto; }
       <figure class="hero__photo"><div data-slot="hero" data-alt="Invivo"><img src="img/photo0.jpg" alt="Invivo" fetchpriority="high"></div></figure>
     </div>
     </div>
-    <div class="strip" role="group" aria-label="Телефон, часы и адрес"><div class="container strip__in"><div><p class="small">Телефон</p><a class="strip__phone" href="tel:+998712302212">+(998) 71 230 2212</a></div><div><p class="small">Адрес</p><p class="strip__val">г.Ташкент Алмазарский район, ул.Фаробий, 448 «Д»</p></div></div></div>
+    <div class="strip" role="group" aria-label="Контакты и рейтинг"><div class="container strip__in"><div><p class="small">Телефон</p><a class="strip__phone" href="tel:+998712302212">+(998) 71 230 2212</a></div><div><p class="small">Адрес</p><p class="strip__val">г.Ташкент Алмазарский район, ул.Фаробий, 448 «Д»</p></div></div></div>
   </section>
 
-  <section class="section section--raised" id="services"><div class="container"><div class="section__head"><h2>Услуги</h2><p class="lead">Лечим и обследуем от ЛОР и стоматологии до лабораторной диагностики</p></div><div data-switcher><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" aria-controls="svc-0" aria-selected="true">ЛОР, слух и стоматология</button><button class="tab" type="button" role="tab" aria-controls="svc-1" aria-selected="false">Хирургия и лечение</button><button class="tab" type="button" role="tab" aria-controls="svc-2" aria-selected="false">Диагностика и процедуры</button></div><div class="panel" role="tabpanel" id="svc-0" aria-label="ЛОР, слух и стоматология"><h3 class="panel__title">ЛОР, слух и стоматология</h3><ul class="svc"><li><h3>Оториноларингология (ЛОР)</h3><p>Диагностика и лечение ЛОР заболеваний, амбулаторно и оперативно</p></li><li><h3>Аудиология</h3><p>Все виды исследования слуха с рождения</p></li><li><h3>Слуховые аппараты</h3><p></p></li><li><h3>Стоматология</h3><p>Все виды услуг с использованием современных технологий</p></li><li><h3>3D рентген</h3><p>Обследование зубо-челюстной системы и ЛОР органов</p></li></ul></div><div class="panel" role="tabpanel" id="svc-1" aria-label="Хирургия и лечение"><h3 class="panel__title">Хирургия и лечение</h3><ul class="svc"><li><h3>Хирургия</h3><p>Операционные отвечают строгим требованиям по стерильности</p></li><li><h3>Пластическая хирургия</h3><p></p></li><li><h3>Проктология</h3><p>Амбулаторное и оперативное лечение заболеваний прямой кишки</p></li><li><h3>Травматология</h3><p></p></li><li><h3>Кардиология</h3><p>Консультация, диагностика и лечение у специалиста</p></li><li><h3>Терапия</h3><p>Есть условия для амбулаторного и стационарного лечения</p></li></ul></div><div class="panel" role="tabpanel" id="svc-2" aria-label="Диагностика и процедуры"><h3 class="panel__title">Диагностика и процедуры</h3><ul class="svc"><li><h3>Лабораторные исследования</h3><p>Исследования крови, TORCH инфекции, онкомаркёры, аллергический профиль, ПЦР и бактериологические исследования</p></li><li><h3>УЗД и доплерография сосудов</h3><p></p></li><li><h3>Физиотерапия</h3><p></p></li><li><h3>Косметология</h3><p>Все виды косметологических процедур в стерильных условиях</p></li><li><h3>Офтальмология</h3><p></p></li><li><h3>Хиджама</h3><p></p></li></ul></div></div></div></section>
+  <section class="section section--raised" id="services"><div class="container"><div class="section__head"><h2>Услуги</h2><p class="lead">Лечим и обследуем от ЛОР и стоматологии до лабораторной диагностики</p></div><div data-switcher><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" aria-controls="svc-0" aria-selected="true">ЛОР, слух и стоматология</button><button class="tab" type="button" role="tab" aria-controls="svc-1" aria-selected="false">Хирургия и лечение</button><button class="tab" type="button" role="tab" aria-controls="svc-2" aria-selected="false">Диагностика и процедуры</button></div><div class="panel" role="tabpanel" id="svc-0" aria-label="ЛОР, слух и стоматология"><h3 class="panel__title">ЛОР, слух и стоматология</h3><ul class="svc svc--tiles"><li><h3>Оториноларингология (ЛОР)</h3><p>Диагностика и лечение ЛОР заболеваний, амбулаторно и оперативно</p></li><li><h3>Аудиология</h3><p>Все виды исследования слуха с рождения</p></li><li><h3>Слуховые аппараты</h3></li><li><h3>Стоматология</h3><p>Все виды услуг с использованием современных технологий</p></li><li><h3>3D рентген</h3><p>Обследование зубо-челюстной системы и ЛОР органов</p></li></ul></div><div class="panel" role="tabpanel" id="svc-1" aria-label="Хирургия и лечение"><h3 class="panel__title">Хирургия и лечение</h3><ul class="svc svc--tiles"><li><h3>Хирургия</h3><p>Операционные отвечают строгим требованиям по стерильности</p></li><li><h3>Пластическая хирургия</h3></li><li><h3>Проктология</h3><p>Амбулаторное и оперативное лечение заболеваний прямой кишки</p></li><li><h3>Травматология</h3></li><li><h3>Кардиология</h3><p>Консультация, диагностика и лечение у специалиста</p></li><li><h3>Терапия</h3><p>Есть условия для амбулаторного и стационарного лечения</p></li></ul></div><div class="panel" role="tabpanel" id="svc-2" aria-label="Диагностика и процедуры"><h3 class="panel__title">Диагностика и процедуры</h3><ul class="svc svc--tiles"><li><h3>Лабораторные исследования</h3><p>Исследования крови, TORCH инфекции, онкомаркёры, аллергический профиль, ПЦР и бактериологические исследования</p></li><li><h3>УЗД и доплерография сосудов</h3></li><li><h3>Физиотерапия</h3></li><li><h3>Косметология</h3><p>Все виды косметологических процедур в стерильных условиях</p></li><li><h3>Офтальмология</h3></li><li><h3>Хиджама</h3></li></ul></div></div></div></section>
 
   <section class="section" id="about">
     <div class="container about">
@@ -268,7 +287,7 @@ h1, h2, h3 { hyphens: auto; }
 
   
 
-  <section class="section band--ink" id="visit">
+  <section class="section band--ink band--brand" id="visit">
     <div class="container visit">
       <div>
         <h2>Приходите или позвоните</h2>
@@ -277,6 +296,7 @@ h1, h2, h3 { hyphens: auto; }
         <div class="actions"><a class="btn" href="tel:+998712302212">Позвонить</a></div>
       </div>
       <a class="counter__phone" href="tel:+998712302212">+(998) 71 230 2212</a>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=Invivo%2C%20%D0%B3.%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%20%D0%90%D0%BB%D0%BC%D0%B0%D0%B7%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C%20%D1%83%D0%BB.%D0%A4%D0%B0%D1%80%D0%BE%D0%B1%D0%B8%D0%B9%2C%20448%20%22%D0%94%22&amp;z=16&amp;hl=ru&amp;output=embed" title="Карта: г.Ташкент Алмазарский район, ул.Фаробий, 448 «Д»" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></div>
     </div>
   </section>
 </main>
